@@ -1,27 +1,27 @@
 ﻿class Vaccin
 {
     public string Naam { get; private set; }
+    public int Oplossing = -1;
     public Vaccin(string naamin)
     {
         Naam = naamin;
-
+        Oplossing = r.Next(0, 99);
     }
     public Vaccin(string naamin, int oploss)
     {
+        Naam = naamin;
         Oplossing = oploss;
-        Naam = naamin; //:this(naamin)
     }
 
     static Random r = new Random();
-    public int Oplossing { get; set; } = -1;
-    public int TryKillCode()
+    public virtual int TryKillCode()
     {
-        if (Oplossing != -1)
+        if(Oplossing != -1)
         {
-            return Oplossing;
+            return r.Next(1, 100);
         }
 
-        return r.Next(1, 100);
+        return Oplossing;
     }
     public void ToonInfo()
     {

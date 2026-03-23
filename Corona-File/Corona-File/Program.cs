@@ -1,23 +1,32 @@
 ﻿using System.Reflection.Emit;
 
-Virus v = new Virus();
+DomVirus v = new DomVirus();
 
-List<Vaccin> vaccins = new List<Vaccin>();
+List<SlimVaccin> vaccins = new List<SlimVaccin>();
 for (int i = 0; i < 5; i++)
 {
-    vaccins.Add(new Vaccin(i.ToString()));
+    vaccins.Add(new SlimVaccin(i.ToString()));
 }
 
-Vaccin theCure = null;
+SlimVaccin theCure = null;
 bool cureGevonden = false;
+
 while (v.DoomCountDown > 0 && cureGevonden == false)
 {
-    foreach (Vaccin vaccin in vaccins)
+    foreach (SlimVaccin vaccin in vaccins)
     {
+        Console.WriteLine($"Virus {v.Naam} heeft nog {v.DoomCountDown} beurten voordat het de wereld overneemt!");
+
         if (v.TryVaccin(vaccin) == true)
         {
             theCure = vaccin;
             cureGevonden = true;
+            break;
+        }
+
+        if(v.DoomCountDown <= 0)
+        {
+            Console.WriteLine("De wereld is verloren!");
             break;
         }
     }
@@ -25,7 +34,6 @@ while (v.DoomCountDown > 0 && cureGevonden == false)
 
 if (cureGevonden == true)
 {
-    //Fase 2
     theCure.ToonInfo();
     VaccinatieCentrum.BewaarVaccin(theCure.Oplossing);
 
@@ -49,7 +57,7 @@ if (cureGevonden == true)
     for (int i = 0; i < containerVaccins.Count; i++)
     {
         Console.Write(i);
-        containerVaccins[i].ToonInfo();
+        Console.WriteLine($" - {containerVaccins[i].Naam} met oplossing {containerVaccins[i].Oplossing}");
     }
 
 }
@@ -66,6 +74,8 @@ while (true)
     Console.WriteLine("1. Centra tonen");
     Console.WriteLine("2. Centrum bijmaken");
     Console.WriteLine("3. Centra vaccins laten maken");
+    Console.WriteLine("4. Vaccin testen");
+
     int keuze = Convert.ToInt32(Console.ReadLine());
     switch (keuze)
     {

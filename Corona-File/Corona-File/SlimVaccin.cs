@@ -2,12 +2,12 @@
 {
     public SlimVaccin(string naamin) : base(naamin)
     {
-
     }
 
     int next = 0;
-    public override int TryKillCode()
+    public int TryKillCode()
     {
+
         int tosend = next;
         next = next + 10;
 

@@ -8,6 +8,7 @@
         {
             DoomCountDown += 2;
         }
+        
         return result;
     }
 }

@@ -12,7 +12,7 @@
         generator = new Generator("generator1", r.Next(1, Console.WindowWidth), r.Next(1, Console.WindowHeight));
         for (int i = 0; i < 3; i++)
         {
-            woningen.Add(new Woonst(r.Next(1, Console.WindowWidth), r.Next(1, Console.WindowHeight)));
+            woningen.Add(new Woonst("woonst1",r.Next(1, Console.WindowWidth), r.Next(1, Console.WindowHeight)));
         }
 
     }
@@ -28,7 +28,7 @@
 
         } while (!IsLeeg(xpoging, ypoging));
 
-        woningen.Add(new Woonst(xpoging, ypoging));
+        woningen.Add(new Woonst("woonst1",xpoging, ypoging));
     }
 
 

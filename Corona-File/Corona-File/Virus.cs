@@ -20,26 +20,21 @@
     static Random r = new Random();
     public Virus()
     {
-        DoomCountDown = r.Next(100, 200);
+        DoomCountDown = r.Next(10, 20);
         killcode = r.Next(0, 99);
 
         for (int i = 0; i < 3; i++)
         {
             Naam += (char)r.Next('a', 'z' + 1);
         }
-        Naam += r.Next(1, 100);
+        Naam += r.Next(1, 99);
     }
 
-    public bool TryVaccin(Vaccin vacin)
+    public virtual bool TryVaccin(Vaccin vacin)
     {
         var ktest = vacin.TryKillCode();
-        if (ktest == killcode)
-        {
-            vacin.Oplossing = ktest;
-            return true;
 
-        }
         DoomCountDown--;
-        return false;
+        return ktest == killcode;
     }
 }
